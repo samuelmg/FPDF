@@ -1071,8 +1071,11 @@ function _dochecks()
 	if(ini_get('mbstring.func_overload') & 2)
 		$this->Error('mbstring overloading must be disabled');
 	// Ensure runtime magic quotes are disabled
-	if(get_magic_quotes_runtime())
-		@set_magic_quotes_runtime(0);
+	if (!function_exists('set_magic_quotes_runtime')) {
+        function set_magic_quotes_runtime($new_setting) {
+            return true;
+        }
+    }
 }
 
 function _checkoutput()
